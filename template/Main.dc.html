@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Dos mitades</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&amp;family=Caveat:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#3A1512}
+input[type=range]{accent-color:#D9694A}
+input[type=range]:focus-visible{outline:3px solid #F3EEE1;outline-offset:4px}
+</style>
+</helmet>
+<div style="background:#3A1512;color:#F3EEE1;font-family:'Instrument Sans',system-ui,sans-serif;overflow:hidden">
+
+  <!-- HERO -->
+  <div style="max-width:1360px;margin:0 auto;padding:32px 40px 0;box-sizing:border-box;display:flex;flex-direction:column">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:17px;font-weight:600">
+      <span>[Nombre] y [Nombre]</span>
+      <span>[Ciudad], desde [año]</span>
+    </div>
+
+    <h1 style="margin:40px 0 0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(180px,30vw,420px);line-height:0.78;letter-spacing:-0.02em;color:#F3EEE1">{{headline}}</h1>
+
+    <div style="display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start;margin-top:160px">
+      <div style="flex:1 1 280px;max-width:360px;display:flex;flex-direction:column;gap:20px">
+        <div style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:112px;line-height:0.85;color:#D9694A">{{cm}}<span style="font-size:48px"> cm</span></div>
+        <label for="dist" style="font-size:20px;font-weight:600">{{caption}}</label>
+        <input id="dist" type="range" min="0" max="100" step="1" value="{{dist}}" onInput="{{onSlide}}" style="width:100%;height:44px;margin:0">
+        <p style="margin:0;font-size:17px;line-height:1.5;max-width:34ch;color:#D9D2C2">Desliza hasta cero para unir la polaroid.</p>
+      </div>
+
+      <!-- Polaroid partida en dos -->
+      <div style="flex:2 1 520px;min-width:0;height:700px;display:flex;position:relative">
+        <div style="position:relative;width:50%;height:100%;overflow:hidden;transform:{{leftT}}">
+          <div style="position:absolute;top:0;left:0;width:200%;height:100%;background:#F3EEE1;box-sizing:border-box;padding:24px 24px 0;box-shadow:0 18px 40px rgba(0,0,0,0.6)">
+            <div style="height:556px;background:#5A2A22;background-image:repeating-linear-gradient(135deg,#84402F 0 2px,transparent 2px 20px);display:flex;align-items:center;justify-content:center">
+              <span style="background:#5A2A22;color:#F3EEE1;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:84px;padding:6px 26px;line-height:1">[tu foto aquí]</span>
+            </div>
+            <div style="height:120px;display:flex;align-items:center;justify-content:center;font-family:'Caveat',cursive;font-weight:700;font-size:48px;color:#2A2420">nosotros, [año]</div>
+          </div>
+        </div>
+        <div style="position:relative;width:50%;height:100%;overflow:hidden;transform:{{rightT}}">
+          <div style="position:absolute;top:0;left:-100%;width:200%;height:100%;background:#F3EEE1;box-sizing:border-box;padding:24px 24px 0;box-shadow:0 18px 40px rgba(0,0,0,0.6)">
+            <div style="height:556px;background:#5A2A22;background-image:repeating-linear-gradient(135deg,#84402F 0 2px,transparent 2px 20px);display:flex;align-items:center;justify-content:center">
+              <span style="background:#5A2A22;color:#F3EEE1;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:84px;padding:6px 26px;line-height:1">[tu foto aquí]</span>
+            </div>
+            <div style="height:120px;display:flex;align-items:center;justify-content:center;font-family:'Caveat',cursive;font-weight:700;font-size:48px;color:#2A2420">nosotros, [año]</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALERIA: polaroids -->
+  <div style="max-width:1360px;margin:0 auto;padding:220px 40px 0;box-sizing:border-box">
+    <div style="display:flex;flex-wrap:wrap;gap:72px 56px;align-items:flex-start;justify-content:center">
+      <sc-for list="{{polaroids}}" as="p" hint-placeholder-count="5">
+        <figure style="margin:{{p.mt}}px 0 0;flex:0 1 {{p.w}}px;min-width:0;position:relative;transform:rotate({{p.rot}}deg)">
+          <sc-if value="{{p.tape}}" hint-placeholder-val="{{ true }}">
+            <div style="position:absolute;top:-16px;left:50%;width:110px;height:34px;margin-left:-55px;background:#D9694A;opacity:0.9;transform:rotate({{p.tapeRot}}deg);z-index:1"></div>
+          </sc-if>
+          <div style="background:#F3EEE1;padding:20px 20px 0;box-shadow:0 16px 34px rgba(0,0,0,0.6)">
+            <div style="height:{{p.h}}px;background:{{p.bg}};background-image:repeating-linear-gradient(135deg,{{p.line}} 0 2px,transparent 2px 20px);display:flex;align-items:center;justify-content:center">
+              <span style="background:{{p.bg}};color:#F3EEE1;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:40px;padding:4px 16px">[foto]</span>
+            </div>
+            <figcaption style="height:96px;display:flex;align-items:center;justify-content:center;font-family:'Caveat',cursive;font-weight:700;font-size:38px;color:#2A2420">[Lugar], [año]</figcaption>
+          </div>
+        </figure>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- CIERRE: tapa del album -->
+  <div style="margin-top:240px;background:#A63D2A;color:#F3EEE1">
+    <div style="max-width:1360px;margin:0 auto;padding:120px 40px 56px;box-sizing:border-box;display:flex;flex-direction:column;gap:56px">
+      <div style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(72px,13vw,190px);line-height:0.85">seguimos<br>sacando fotos</div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:17px;font-weight:500">
+        <span>[Nombre] y [Nombre]</span>
+        <span>[Ciudad], [año]</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { dist: 100 };
+  }
+  renderVals() {
+    const d = this.state.dist;
+    const together = d === 0;
+    const dark = { bg: '#5A2A22', line: '#84402F' };
+    const warm = { bg: '#A6502F', line: '#C26A45' };
+    const polaroids = [
+      Object.assign({ w: 560, h: 520, rot: -3, mt: 0, tape: true, tapeRot: -4 }, dark),
+      Object.assign({ w: 420, h: 420, rot: 2.5, mt: 90, tape: false, tapeRot: 0 }, warm),
+      Object.assign({ w: 380, h: 380, rot: 2, mt: 0, tape: false, tapeRot: 0 }, warm),
+      Object.assign({ w: 460, h: 460, rot: -2, mt: 60, tape: true, tapeRot: 5 }, dark),
+      Object.assign({ w: 400, h: 400, rot: 3, mt: 0, tape: true, tapeRot: -3 }, warm)
+    ];
+    return {
+      dist: d,
+      cm: String(d),
+      headline: together ? 'uno' : 'dos',
+      caption: together ? 'Una sola foto.' : 'Distancia entre nosotros',
+      leftT: 'translate(' + (-d * 0.5) + 'px,' + (d * 0.9) + 'px)',
+      rightT: 'translate(' + (d * 0.5) + 'px,' + (-d * 0.9) + 'px)',
+      polaroids: polaroids,
+      onSlide: (e) => this.setState({ dist: Number(e.target.value) })
+    };
+  }
+}
+</script>
+</body>
+</html>

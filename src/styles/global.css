@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg: #3A1512;
+    --text: #F3EEE1;
+    --accent: #D9694A;
+    --text-muted: #D9D2C2;
+    --dark-ink: #2A2420;
+    --dark-bg: #5A2A22;
+    --dark-line: #84402F;
+    --tape-bg: #A63D2A;
+    --tape-line: #C26A45;
+    --warm-bg: #A6502F;
+    --shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Instrument Sans", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  input[type="range"] {
+    accent-color: var(--accent);
+  }
+
+  input[type="range"]:focus-visible {
+    outline: 3px solid #F3EEE1;
+    outline-offset: 4px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Big Shoulders Display", Impact, sans-serif;
+  }
+
+  .font-handwriting {
+    font-family: "Caveat", cursive;
+  }
+
+  .line-height-tight {
+    line-height: 0.78;
+  }
+
+  .line-height-tight-2 {
+    line-height: 0.85;
+  }
+}
