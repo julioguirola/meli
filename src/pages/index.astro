@@ -21,20 +21,44 @@ const photos = [
   '/photo_14_2026-11-26_11-57-05.jpg',
   '/photo_15_2026-11-26_11-57-05.jpg',
   '/photo_16_2026-11-26_11-57-05.jpg',
-  '/photo_17_2026-11-26_11-57-05.jpg',
+  '/photo_21_2026-11-26_11-57-05.jpg',
   '/photo_18_2026-11-26_11-57-05.jpg',
+  '/photo_17_2026-11-26_11-57-05.jpg',
   '/photo_19_2026-11-26_11-57-05.jpg',
   '/photo_20_2026-11-26_11-57-05.jpg',
-  '/photo_21_2026-11-26_11-57-05.jpg',
+]
+
+const ocations = [
+  "First date",
+  "Weekend",
+  "Turbina",
+  "Tia Fita",
+  "Church",
+  "Melis House",
+  "Bolera",
+  "After life",
+  "Estadio",
+  "Bolivia",
+  "MM",
+  "Central Perk",
+  "Melis birthday",
+  "Centra Perk",
+  "Bar 1874",
+  "Bar 1874",
+  "Julios Graduation",
+  "Playa Larga",
+  "Finquita",
+  "Julios birthsday",
+  "Central Perk"
 ]
 
 // 21 polaroids — tamaño y disposición del diseño, imágenes sin borde redondeado y menos padding blanco
-const places = [
+const dates = [
   'Sep 1,', 'Sep 20,', 'Sep 21,', 'Sep 28,', 'Sep 28,',
   'Oct 17,', 'Nov 2,', 'Nov 11,', 'Nov 16,', 'Dic 29,',
   'Dic 30,', 'Mar 15,', 'Mar 18,', 'Mar 21,', 'Abr 30,',
-  'Abr 30,', 'Moron', 'Cardenas', 'Sancti Spiritus', 'Ciego de Avila',
-  'Ciego de Avila',
+  'Abr 30,', 
+  'Jul 8,','Jul 18,', 'Aug 20,', 'Sep 6,', 'Nov 16,',
 ]
 const years = [
   '2025', '2025', '2025', '2025', '2025', '2025', '2025', '2025', '2025',
@@ -47,6 +71,7 @@ const polaroids = photos.map((photo, i) => {
   const warm = { bg: '#A6502F', line: '#C26A45' }
   const scheme = i % 2 === 0 ? dark : warm
   const tape = i % 3 === 0
+  const pinColors = ['#D9694A',  '#B5651D', '#7F8C8D']
   const sizes = [
     { w: 560, h: 520, rot: -3, mt: 0 },
     { w: 420, h: 420, rot: 2.5, mt: 90 },
@@ -79,9 +104,11 @@ const polaroids = photos.map((photo, i) => {
     mt: size.mt,
     tape,
     tapeRot: tape ? tapeRots[i % tapeRots.length] : 0,
+    pinColor: !tape ? pinColors[i % pinColors.length] : null,
     ...scheme,
     photo,
-    place: places[i],
+    place: ocations[i],
+    date: dates[i],
     year: years[i],
   }
 })
@@ -101,8 +128,44 @@ const polaroids = photos.map((photo, i) => {
   />
   <title>Julio y Melissa — Ciego de Avila, Cuba</title>
   <style>
+
     body { margin: 0; background: #3A1512; color: #F3EEE1; font-family: 'Instrument Sans', system-ui, sans-serif; overflow-x: hidden; }
     .container { max-width: 1360px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; }
+
+    .pin {
+      --pin-color: #D9694A;
+      --pin-size: 30px;
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      width: var(--pin-size);
+      height: var(--pin-size);
+      margin-left: calc(var(--pin-size) / -2);
+      z-index: 1;
+    }
+    .pin::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 35% 30%,
+        rgb(255 255 255 / 0.33) 0 14%,
+        var(--pin-color) 15% 100%
+      );
+      box-shadow: inset -3px -4px 6px rgb(0 0 0 / 0.35);
+    }
+    .pin::before {
+      content: "";
+      position: absolute;
+      top: 60%;
+      left: 40%;
+      width: 55%;
+      height: 33%;
+      border-radius: 50%;
+      background: rgb(0 0 0 / 0.45);
+      transform: rotate(-20deg);
+    }
   </style>
 </head>
 <body>
@@ -123,13 +186,19 @@ const polaroids = photos.map((photo, i) => {
           {p.tape && (
             <div style="position:absolute;top:-16px;left:50%;width:110px;height:34px;margin-left:-55px;background:#D9694A;opacity:0.9;transform:rotate(${p.tapeRot}deg);z-index:1"></div>
           )}
+          {!p.tape && (
+            <span class="pin" style={`--pin-color: ${p.pinColor}`} aria-hidden="true"></span>
+          )}
           <div style="background:#F3EEE1;padding:12px 12px 0;box-shadow:0 16px 34px rgba(0,0,0,0.6)">
             <div style="height:${p.h}px;background:${p.bg};background-image:repeating-linear-gradient(135deg,${p.line} 0 2px,transparent 2px 20px);display:flex;align-items:center;justify-content:center">
               <span style="background:${p.bg};color:#F3EEE1;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:40px;padding:2px 8px;line-height:1;display:flex;align-items:center;justify-content:center">
                 <img src={p.photo} alt="foto" style="width:150px;height:150px;object-fit:cover" />
               </span>
             </div>
-            <figcaption style="height:96px;display:flex;align-items:center;justify-content:center;font-family:'Caveat',cursive;font-weight:700;font-size:38px;color:#2A2420">{p.place} {p.year}</figcaption>
+            <figcaption style="height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Caveat',cursive;font-weight:700;color:#2A2420">
+              <span style="font-size:28px">{p.place}</span>
+              <span style="font-size:16px;margin-top:4px">{p.date} {p.year}</span>
+            </figcaption>
           </div>
         </figure>
       ))}
